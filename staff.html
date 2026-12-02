@@ -6,6 +6,13 @@
 <title>Beer Club · Personal</title>
 <meta name="theme-color" content="#17150f">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="staff.webmanifest">
+<link rel="apple-touch-icon" href="bgc/staff-180.png">
+<link rel="icon" href="bgc/staff-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BG Staff">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1010,6 +1017,32 @@ function viewNuevoEvento() {
 }
 
 boot();
+</script>
+<script>
+// Sugerir instalar el panel como app en el celular
+(function(){
+  var KEY="bg_staff_inst_x", solo=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(solo) return;
+  var ua=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), mov=ios||/android|mobile/i.test(ua), ev=null;
+  addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;show();});
+  addEventListener("appinstalled",function(){hide();try{localStorage.setItem(KEY,"inst")}catch(e){}});
+  function later(){try{var v=localStorage.getItem(KEY);return v==="inst"||(v&&Date.now()-+v<3*864e5)}catch(e){return false}}
+  var css=document.createElement("style");
+  css.textContent=".bgi{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:536px;margin:0 auto;display:grid;grid-template-columns:56px 1fr;gap:12px 14px;align-items:center;padding:16px;background:#17150f;color:#f6f3e9;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.45 'DM Mono',monospace;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.bgi.on{transform:none}.bgi img{width:56px;height:56px;border-radius:13px}.bgi b{display:block;font:700 15px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:2px}.bgi p{color:rgba(246,243,233,.82)}.bgi .r{grid-column:1/-1;display:flex;gap:10px}.bgi button{flex:1;min-height:48px;border-radius:12px;font:500 14px 'DM Mono',monospace;cursor:pointer;border:1px solid #f6f3e9}.bgi .y{background:#e8b246;color:#17150f;border-color:#e8b246}.bgi .n{background:none;color:#f6f3e9}.bgi .ico{display:inline-block;vertical-align:-3px;width:16px;height:16px}";
+  document.head.appendChild(css);
+  var el,share='<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 3v12M7 8l5-5 5 5M5 12v8h14v-8\"/></svg>';
+  function show(){
+    if(el||later()) return;
+    var txt=ev?"Instálalo en tu celular y ábrelo con un toque, como una app.":ios?"Toca "+share+" <b style=\"display:inline;font:inherit;text-transform:none\">Compartir</b> abajo y luego <b style=\"display:inline;font:inherit;text-transform:none\">Agregar a inicio</b>.":"Abre el menú ⋮ del navegador y elige <b style=\"display:inline;font:inherit;text-transform:none\">Instalar app</b> o <b style=\"display:inline;font:inherit;text-transform:none\">Agregar a pantalla de inicio</b>.";
+    el=document.createElement("div");el.className="bgi";el.setAttribute("role","dialog");el.setAttribute("aria-label","Instalar panel");
+    el.innerHTML='<img src="bgc/staff-192.png" alt=""><div><b>Ten el panel a mano</b><p>'+txt+'</p></div><div class="r"><button class="n">Ahora no</button>'+(ev?'<button class="y">Instalar</button>':'<button class="y">Entendido</button>')+'</div>';
+    document.body.appendChild(el);requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add("on")})});
+    el.querySelector(".n").onclick=function(){try{localStorage.setItem(KEY,Date.now())}catch(e){}hide()};
+    el.querySelector(".y").onclick=function(){if(ev){ev.prompt();ev.userChoice.then(function(r){if(r.outcome==="accepted")try{localStorage.setItem(KEY,"inst")}catch(e){}hide();ev=null})}else{try{localStorage.setItem(KEY,Date.now())}catch(e){}hide()}};
+  }
+  function hide(){if(!el)return;el.classList.remove("on");var e=el;el=null;setTimeout(function(){e.remove()},400)}
+  setTimeout(function(){if(!ev&&mov)show()},2500);
+})();
 </script>
 </body>
 </html>
