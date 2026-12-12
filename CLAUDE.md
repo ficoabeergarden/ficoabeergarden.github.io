@@ -12,7 +12,7 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 
 ## 2. Reglas que no se rompen
 1. **Los archivos de la raíz SON producción.** Lo que hay en el repo es lo que ve la gente.
-2. **Cada cambio en un archivo público → subir la versión de caché en `sw.js`** (hoy `"bg-v3"`; el siguiente cambio la pasa a `"bg-v4"` → …). Si no, los celulares siguen mostrando lo viejo.
+2. **Cada cambio en un archivo público → subir la versión de caché en `sw.js`** (hoy `"bg-v4"`; el siguiente cambio la pasa a `"bg-v5"` → …). Si no, los celulares siguen mostrando lo viejo.
 3. **Nunca volver a correr los `.sql` de `_proyecto/supabase/`.** Ya están aplicados en la base en vivo; son respaldo/documentación. Algunos reemplazan funciones de otros (ver §6). Para cambiar la base: crear `_proyecto/supabase/12-nombre.sql` (luego 13, 14…), que sea idempotente (`create or replace`, `if not exists`), que no borre datos, y explicar paso a paso: Supabase → SQL Editor → pegar → Run.
 4. **Nunca** escribir la clave `service_role` ni contraseñas en el código.
 5. **No romper datos de clientes:** puntos, entradas, pedidos y socios están en vivo. Nada de `drop table`, `delete` ni `truncate` sin que el usuario lo pida explícitamente.
@@ -35,7 +35,7 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 ├─ bgc/                Imágenes
 │   ├─ alitas, ambiente, lounge, sabores, ev-beder, ev-monster, ev-rock, ev-verano .webp
 │   ├─ tex-cesped.jpg, tex-madera.jpg   texturas de botones (agenda y club); única excepción .jpg
-│   ├─ xm-*.webp       7 fotos navideñas (las usa el Inicio en diciembre)
+│   ├─ xm-*.webp       8 fotos navideñas (las usa el Inicio en diciembre). `xm-gorro.webp` = gorrito de Papá Noel con fondo transparente (lo usa navidad.js en todas las páginas)
 │   └─ staff-180/192/512/512-mask.png   íconos de la app de staff
 ├─ CLAUDE.md           este archivo
 └─ _proyecto/          referencia interna (el sitio no la usa)
@@ -87,7 +87,7 @@ Hero, accesos rápidos (Carta, Reservar, Eventos, Cómo llegar, Domicilio, Beer 
 - **Navidad:** 1 dic – 6 ene, en `navidad.js` (cargado con `defer` en index, carta, domicilio, agenda, club; **no** en staff). Pone la clase `xm` en `<html>`. Forzar `?xm=1`, apagar `?xm=0`. No se activa si `hw` está activo.
   - Barra superior con luces titilantes (68 px, `body` recibe `padding-top:68px`), guirnaldas extra en Inicio, nieve cayendo, fotos `bgc/xm-*.webp` en Inicio.
   - Botones `.btn`: rojos con costura blanca y **montoncitos de nieve** en las esquinas (`::before`, SVG inline en data URI).
-  - **Gorritos de Papá Noel** en `h1` (`::before`) y en tarjetas `.box` / `.fx-lift` (`::after`), excepto `.fx-ticket`.
+  - **Gorritos de Papá Noel** en `h1` (`::before`) y en tarjetas `.box` / `.fx-lift` (`::after`), excepto `.fx-ticket`. Usan la imagen `bgc/xm-gorro.webp` (foto 3D hecha con IA, 260 px, ya inclinada; ya no se gira por CSS). En `h1` se apoya sobre la primera letra (`top:-.22em; left:-.16em`); si el título cambia de tamaño, revisar que no tape la etiqueta pequeña de arriba.
   - Respeta `prefers-reduced-motion`.
   - Ojo: los `::before/::after` de `.btn`, `h1`, `.box` están ocupados en modo `xm`; si agregas pseudo-elementos ahí, revisa que no choquen.
 - Tarjetas de jarro sin bordes (decisión de diseño para Halloween). No volver a ponerles borde.
