@@ -1,5 +1,5 @@
 // Guarda las páginas y librerías en el teléfono para que Agenda, Club y Staff abran sin internet.
-const CACHE = "bg-v4";
+const CACHE = "bg-v5";
 const PRE = [
   "agenda.html", "club.html", "staff.html",
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",

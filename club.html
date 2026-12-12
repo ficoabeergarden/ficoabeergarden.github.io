@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Beer Club · Ficoa Beer Garden</title>
 <meta name="theme-color" content="#17150f">
+<link rel="manifest" href="club.webmanifest">
+<link rel="apple-touch-icon" href="bgc/club-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ficoa Club">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -254,6 +258,7 @@ async function loadRecompensas() {
 
 /* ─── Intro ─── */
 function viewIntro() {
+  if (window.bcInst) bcInst.ocultar();
   stopPoll();
   app.innerHTML = `
   <div class="topbar"><a href="index.html">← Beer Garden</a><span>Beer Club</span></div>
@@ -423,6 +428,7 @@ async function viewTarjeta() {
   } catch (e) { app.innerHTML = `<div class="pad"><div class="err">${esc(errMsg(e))}</div></div>`; return; }
   if (!data) { localStorage.removeItem("bc_token"); token = null; viewIntro(); return; }
   paintTarjeta(); startPoll();
+  if (window.bcInst) bcInst.ofrecer();
 }
 
 function paintTarjeta() {
@@ -526,6 +532,35 @@ function stopPoll() { clearInterval(pollT); }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && token && data) startPoll(); });
 
 token ? viewTarjeta() : viewIntro();
+</script>
+<script>
+// Aviso "Agregar a pantalla de inicio": solo sale cuando la persona ya es socia (tarjeta abierta)
+(function(){
+  var KEY="bc_inst_x", solo=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  var ua=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), mov=ios||/android|mobile/i.test(ua), ev=null, el=null, listo=false;
+  addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;});
+  addEventListener("appinstalled",function(){ocultar();try{localStorage.setItem(KEY,"inst")}catch(e){}});
+  function despues(){try{var v=localStorage.getItem(KEY);return v==="inst"||(v&&Date.now()-+v<3*864e5)}catch(e){return false}}
+  var css=document.createElement("style");
+  css.textContent=".bci{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:536px;margin:0 auto;display:grid;grid-template-columns:72px 1fr;gap:12px 14px;align-items:center;padding:16px;background:#17150f;color:#f6f3e9;border:1px solid rgba(232,178,70,.55);border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.45);font:14px/1.45 'DM Mono',monospace;transform:translateY(150%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.bci.on{transform:none}.bci img{width:72px;height:72px;border-radius:16px;box-shadow:0 0 0 1px rgba(232,178,70,.5),0 4px 14px rgba(0,0,0,.5)}.bci b.t{display:block;font:700 15px/1.2 'Space Mono',monospace;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:3px;color:#e8b246}.bci p{color:rgba(246,243,233,.85)}.bci p b{font-weight:500;color:#f6f3e9}.bci .r{grid-column:1/-1;display:flex;gap:10px}.bci button{flex:1;min-height:48px;border-radius:12px;font:500 14px 'DM Mono',monospace;cursor:pointer;border:1px solid #f6f3e9}.bci .y{background:#e8b246;color:#17150f;border-color:#e8b246;font-weight:700}.bci .n{background:none;color:#f6f3e9}.bci .ico{display:inline-block;vertical-align:-3px;width:16px;height:16px}";
+  document.head.appendChild(css);
+  var share='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg>';
+  function mostrar(){
+    if(el||solo||despues()) return;
+    var txt=ev?"Abre tu tarjeta y tus puntos con un toque, como una app.":ios?"Toca "+share+" <b>Compartir</b> abajo y luego <b>Agregar a inicio</b>.":"Abre el menú ⋮ del navegador y elige <b>Agregar a pantalla de inicio</b> o <b>Instalar app</b>.";
+    el=document.createElement("div");el.className="bci";el.setAttribute("role","dialog");el.setAttribute("aria-label","Agregar a pantalla de inicio");
+    el.innerHTML='<img src="bgc/club-192.png" alt="Ficoa Beer Garden Club"><div><b class="t">Lleva el Club en tu inicio</b><p>'+txt+'</p></div><div class="r"><button class="n">Ahora no</button><button class="y">'+(ev?"Agregar a inicio":"Entendido")+'</button></div>';
+    document.body.appendChild(el);requestAnimationFrame(function(){requestAnimationFrame(function(){el&&el.classList.add("on")})});
+    el.querySelector(".n").onclick=function(){try{localStorage.setItem(KEY,Date.now())}catch(e){}ocultar()};
+    el.querySelector(".y").onclick=function(){if(ev){var e=ev;ev=null;e.prompt();e.userChoice.then(function(r){if(r.outcome==="accepted")try{localStorage.setItem(KEY,"inst")}catch(x){}ocultar()})}else{try{localStorage.setItem(KEY,Date.now())}catch(x){}ocultar()}};
+  }
+  function ocultar(){if(!el)return;el.classList.remove("on");var e=el;el=null;setTimeout(function(){e.remove()},400)}
+  window.bcInst={
+    ofrecer:function(){if(listo||solo||!mov&&!ev)return;listo=true;setTimeout(function(){if(document.getElementById("pts"))mostrar()},2500)},
+    ocultar:function(){listo=false;ocultar()}
+  };
+  if(document.getElementById("pts")) window.bcInst.ofrecer(); // la tarjeta ya se pintó antes que este script
+})();
 </script>
 </body>
 </html>

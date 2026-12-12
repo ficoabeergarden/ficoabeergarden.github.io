@@ -12,7 +12,7 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 
 ## 2. Reglas que no se rompen
 1. **Los archivos de la raíz SON producción.** Lo que hay en el repo es lo que ve la gente.
-2. **Cada cambio en un archivo público → subir la versión de caché en `sw.js`** (hoy `"bg-v4"`; el siguiente cambio la pasa a `"bg-v5"` → …). Si no, los celulares siguen mostrando lo viejo.
+2. **Cada cambio en un archivo público → subir la versión de caché en `sw.js`** (hoy `"bg-v5"`; el siguiente cambio la pasa a `"bg-v6"` → …). Si no, los celulares siguen mostrando lo viejo.
 3. **Nunca volver a correr los `.sql` de `_proyecto/supabase/`.** Ya están aplicados en la base en vivo; son respaldo/documentación. Algunos reemplazan funciones de otros (ver §6). Para cambiar la base: crear `_proyecto/supabase/12-nombre.sql` (luego 13, 14…), que sea idempotente (`create or replace`, `if not exists`), que no borre datos, y explicar paso a paso: Supabase → SQL Editor → pegar → Run.
 4. **Nunca** escribir la clave `service_role` ni contraseñas en el código.
 5. **No romper datos de clientes:** puntos, entradas, pedidos y socios están en vivo. Nada de `drop table`, `delete` ni `truncate` sin que el usuario lo pida explícitamente.
@@ -30,13 +30,15 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 ├─ club.html           Beer Club cliente (HTML a mano)
 ├─ staff.html          Panel dueña/equipo, instalable como app (HTML a mano)
 ├─ staff.webmanifest   Manifest de la app "BG Staff"
+├─ club.webmanifest    Manifest de la app "Ficoa Beer Garden Club" (nombre corto "Ficoa Club")
 ├─ navidad.js          Tema navideño automático
 ├─ sw.js               Service Worker (caché offline)
 ├─ bgc/                Imágenes
 │   ├─ alitas, ambiente, lounge, sabores, ev-beder, ev-monster, ev-rock, ev-verano .webp
 │   ├─ tex-cesped.jpg, tex-madera.jpg   texturas de botones (agenda y club); única excepción .jpg
 │   ├─ xm-*.webp       8 fotos navideñas (las usa el Inicio en diciembre). `xm-gorro.webp` = gorrito de Papá Noel con fondo transparente (lo usa navidad.js en todas las páginas)
-│   └─ staff-180/192/512/512-mask.png   íconos de la app de staff
+│   ├─ staff-180/192/512/512-mask.png   íconos de la app de staff
+│   └─ club-180/192/512/512-mask.png    íconos de la app del Club (jarro + lúpulo + "FICOA BEER GARDEN CLUB", hechos con IA)
 ├─ CLAUDE.md           este archivo
 └─ _proyecto/          referencia interna (el sitio no la usa)
     ├─ supabase/01…11-*.sql    historial de la base, en orden
@@ -124,7 +126,7 @@ RPC por página:
 - Existe `ajustar_puntos` (admin) sin pantalla.
 
 localStorage usado (no renombrar, los clientes ya lo tienen guardado):
-- `bc_token` (token del cliente del Club, agenda + club), `bc_pedidos`, `bc_c_*` (agenda), `bc_yo`, `bc_pago` (staff), `bg_local`, `bg_espuma` (index), `bg_staff_inst_x` (aviso de instalar app).
+- `bc_token` (token del cliente del Club, agenda + club), `bc_pedidos`, `bc_c_*` (agenda), `bc_yo`, `bc_pago` (staff), `bg_local`, `bg_espuma` (index), `bg_staff_inst_x` (aviso de instalar app de staff), `bc_inst_x` (aviso de agregar el Club a inicio).
 
 ## 7. Beer Club (reglas vigentes)
 - **1 punto por cada $1** de consumo, redondeado hacia abajo ($15,50 = 15 pts). Sin niveles ni multiplicador.
@@ -136,6 +138,7 @@ localStorage usado (no renombrar, los clientes ya lo tienen guardado):
 - Anti-abuso: 1 compra por cliente cada 10 min; monto entre 0 y 1000; 5 PIN fallidos = bloqueo 15 min.
 - Aviso "+X pts" en vivo: club.html consulta `mi_tarjeta` cada pocos segundos (no usa Realtime).
 - Premios: los crea/edita/oculta la dueña desde el panel (Premios).
+- **Agregar a pantalla de inicio:** `club.html` es instalable (`club.webmanifest` + íconos `bgc/club-*.png` + `apple-touch-icon`). Un aviso inferior "Lleva el Club en tu inicio" sale **solo cuando la persona ya es socia** (tarjeta abierta), nunca en la pantalla de registro. Android: botón "Agregar a inicio" (`beforeinstallprompt`); iPhone: explica Compartir → Agregar a inicio. "Ahora no" lo oculta 3 días; si ya está instalada (modo standalone) no sale. Código: script al final de `club.html` (`window.bcInst`). El ícono debe resaltar "Ficoa Beer Garden Club"; si se cambia, regenerar los 4 tamaños (el `mask` lleva el arte al 72 % para que no lo recorte el círculo de Android).
 
 ## 8. Eventos y entradas
 - Cliente en agenda.html elige evento y tipo de entrada → reserva (pendiente) → transfiere → sube foto del comprobante → staff confirma en Pagos → se emiten QR de entradas.
