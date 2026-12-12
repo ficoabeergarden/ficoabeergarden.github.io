@@ -38,7 +38,7 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 │   ├─ tex-cesped.jpg, tex-madera.jpg   texturas de botones (agenda y club); única excepción .jpg
 │   ├─ xm-*.webp       8 fotos navideñas (las usa el Inicio en diciembre). `xm-gorro.webp` = gorrito de Papá Noel con fondo transparente (lo usa navidad.js en todas las páginas)
 │   ├─ staff-180/192/512/512-mask.png   íconos de la app de staff
-│   └─ club-180/192/512/512-mask.png    íconos de la app del Club: el **logo original** de madera redibujado en alta calidad con IA (protagonista), en estilo **sticker urbano juvenil** (contorno blanco grueso, fondo verde vivo, espuma, lúpulo y "CLUB" grande y redondeado en ámbar). **No volver** a la cinta roja ni a la filigrana dorada (la dueña los rechazó: vulgar / poco juvenil)
+│   └─ club-180/192/512/512-mask.png    íconos de la app del Club: el **logo original** de madera redibujado en alta calidad con IA (protagonista) + placa verde bosque con borde dorado y "CLUB" en letras doradas, laureles dorados y lúpulo, sobre fondo oscuro con brillo ámbar. **Diseño aprobado por la dueña.** Descartados: cinta roja (vulgar) y estilo sticker "juvenil" (se ve hecho por IA y sin altura). No volver a ninguno
 ├─ CLAUDE.md           este archivo
 └─ _proyecto/          referencia interna (el sitio no la usa)
     ├─ supabase/01…11-*.sql    historial de la base, en orden
