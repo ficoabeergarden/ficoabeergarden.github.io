@@ -6,13 +6,13 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 - **Negocio:** Ficoa Beer Garden, bar-restaurante con terraza/jardín. Av. los Guaytambos y Albaricoques, Ficoa, Ambato, Ecuador. Abre todos los días desde las 5 pm. WhatsApp 098 455 1000 (`593984551000`). Instagram @ficoabeergarden.
 - **Quién mantiene el sitio:** 33r (agencia). Pie "powered by 33r" en todas las páginas, enlace `https://33rec.github.io/?utm_source=ficoa-beer-garden&utm_medium=powered_by&utm_campaign=credit`.
 - **Quién te escribe:** no es programador. Responde en español simple, pasos cortos, sin jerga. Antes de cambios grandes explica qué vas a hacer y pide confirmación. Después de cada cambio di exactamente qué archivos tocaste.
-- **Sitio en vivo:** GitHub Pages → `https://ficoabeergarden.github.io/` (rama `main`, raíz del repo). Publicar = commit + push a `main`; tarda 1–2 min.
+- **Sitio en vivo:** GitHub Pages → `https://ficoabeergarden.github.io/` (rama `main`, raíz del repo). Publicar = commit + push a `main`; tarda 1–2 min. **Mientras el usuario no diga "publica", todo se sube solo a la rama de trabajo (ej. `claude/...`), nunca a `main`.**
 - **Stack:** HTML/CSS/JS estático. **Sin build, sin npm, sin framework, sin bundler.** No agregues ninguno.
 - **Base de datos:** Supabase, proyecto `jukpaqtriemqvxormrgb` (`https://jukpaqtriemqvxormrgb.supabase.co`), todo en el schema `beerclub` (expuesto en Settings → API → Exposed schemas). La clave `anon` ya está dentro de los HTML; es pública por diseño.
 
 ## 2. Reglas que no se rompen
 1. **Los archivos de la raíz SON producción.** Lo que hay en el repo es lo que ve la gente.
-2. **Cada cambio en un archivo público → subir la versión de caché en `sw.js`** (`const CACHE = "bg-v2"` → `"bg-v3"` → …). Si no, los celulares siguen mostrando lo viejo.
+2. **Cada cambio en un archivo público → subir la versión de caché en `sw.js`** (hoy `"bg-v3"`; el siguiente cambio la pasa a `"bg-v4"` → …). Si no, los celulares siguen mostrando lo viejo.
 3. **Nunca volver a correr los `.sql` de `_proyecto/supabase/`.** Ya están aplicados en la base en vivo; son respaldo/documentación. Algunos reemplazan funciones de otros (ver §6). Para cambiar la base: crear `_proyecto/supabase/12-nombre.sql` (luego 13, 14…), que sea idempotente (`create or replace`, `if not exists`), que no borre datos, y explicar paso a paso: Supabase → SQL Editor → pegar → Run.
 4. **Nunca** escribir la clave `service_role` ni contraseñas en el código.
 5. **No romper datos de clientes:** puntos, entradas, pedidos y socios están en vivo. Nada de `drop table`, `delete` ni `truncate` sin que el usuario lo pida explícitamente.
@@ -34,11 +34,13 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 ├─ sw.js               Service Worker (caché offline)
 ├─ bgc/                Imágenes
 │   ├─ alitas, ambiente, lounge, sabores, ev-beder, ev-monster, ev-rock, ev-verano .webp
+│   ├─ tex-cesped.jpg, tex-madera.jpg   texturas de botones (agenda y club); única excepción .jpg
 │   ├─ xm-*.webp       7 fotos navideñas (las usa el Inicio en diciembre)
 │   └─ staff-180/192/512/512-mask.png   íconos de la app de staff
 ├─ CLAUDE.md           este archivo
 └─ _proyecto/          referencia interna (el sitio no la usa)
     ├─ supabase/01…11-*.sql    historial de la base, en orden
+    ├─ supabase/viejos/        beerclub.sql y eventos.sql ANTIGUOS (escala de puntos obsoleta). NO correr jamás
     ├─ negocio/                NO está en el repo: propuesta 33r, menú original, guion de prueba del panel
     ├─ fuentes-diseno/         fuentes de los bundles (formato del editor anterior, ver §4)
     ├─ historial/CONTEXTO-CLAUDE-antiguo.md   contexto viejo, DESACTUALIZADO en puntos y pestañas
@@ -160,7 +162,7 @@ localStorage usado (no renombrar, los clientes ya lo tienen guardado):
 - Paleta: crema `#f6f3e9` / `#e9e5d9`, tinta (café negro) `#17150f`, verde cerveza, ámbar `#e8b246`. Navidad: rojo `#c8102e` + blanco.
 - Tipografía: **Space Mono** (títulos, mayúsculas) + **DM Mono** (texto).
 - Elementos propios: zigzag (`fx-zig`), sello girado (`fx-badge`), arco (`fx-arc`), boletos (`fx-ticket`), botones con textura madera/césped que se hunden al presionar (`fx-press`, `btn-grass`), píldoras de categoría deslizantes.
-- Fotos: siempre `.webp`, redimensionadas al tamaño real en pantalla, en `bgc/`.
+- Fotos: siempre `.webp`, redimensionadas al tamaño real en pantalla, en `bgc/`. **Única excepción:** las texturas `tex-cesped.jpg` y `tex-madera.jpg` (las usan agenda.html y club.html); no borrarlas ni convertirlas sin revisar esas dos páginas.
 - Todo pensado para celular (ancho ~430 px). Probar siempre en móvil.
 
 ## 12. Marca y textos
@@ -189,6 +191,6 @@ localStorage usado (no renombrar, los clientes ya lo tienen guardado):
 3. Editar solo lo necesario.
 4. Si tocaste un archivo público: subir `CACHE` en `sw.js`.
 5. Probar en local (`python3 -m http.server 8000`).
-6. Commit con mensaje claro en español → push a `main`.
+6. Commit con mensaje claro en español → push a la rama de trabajo. **Solo cuando el usuario diga "publica"** → pasar a `main`.
 7. Decirle al usuario qué cambió y qué revisar en el celular (recordar que a veces hay que abrir la página dos veces por el caché).
 8. Si el cambio toca la base: entregar el `.sql` nuevo y el paso a paso para correrlo; no asumir que ya se corrió.
