@@ -38,7 +38,7 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 │   ├─ tex-cesped.jpg, tex-madera.jpg   texturas de botones (agenda y club); única excepción .jpg
 │   ├─ xm-*.webp       8 fotos navideñas (las usa el Inicio en diciembre). `xm-gorro.webp` = gorrito de Papá Noel con fondo transparente (lo usa navidad.js en todas las páginas)
 │   ├─ staff-180/192/512/512-mask.png   íconos de la app de staff
-│   └─ club-180/192/512/512-mask.png    íconos de la app del Club (jarro + lúpulo + "FICOA BEER GARDEN CLUB" hechos con IA, más el **logo original** de madera como sello arriba a la derecha)
+│   └─ club-180/192/512/512-mask.png    íconos de la app del Club: el **logo original** de madera redibujado en alta calidad con IA (protagonista) + cinta roja "CLUB", laureles dorados y lúpulo
 ├─ CLAUDE.md           este archivo
 └─ _proyecto/          referencia interna (el sitio no la usa)
     ├─ supabase/01…11-*.sql    historial de la base, en orden
@@ -46,7 +46,7 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
     ├─ negocio/                NO está en el repo: propuesta 33r, menú original, guion de prueba del panel
     ├─ fuentes-diseno/         fuentes de los bundles (formato del editor anterior, ver §4)
     ├─ historial/CONTEXTO-CLAUDE-antiguo.md   contexto viejo, DESACTUALIZADO en puntos y pestañas
-    └─ originales/logo.png
+    └─ originales/logo.png, icono-club-1024.png   logo original (170 px) y fuente del ícono del Club
 ```
 
 ## 4. Cómo editar cada tipo de página (IMPORTANTE)
@@ -138,7 +138,7 @@ localStorage usado (no renombrar, los clientes ya lo tienen guardado):
 - Anti-abuso: 1 compra por cliente cada 10 min; monto entre 0 y 1000; 5 PIN fallidos = bloqueo 15 min.
 - Aviso "+X pts" en vivo: club.html consulta `mi_tarjeta` cada pocos segundos (no usa Realtime).
 - Premios: los crea/edita/oculta la dueña desde el panel (Premios).
-- **Agregar a pantalla de inicio:** `club.html` es instalable (`club.webmanifest` + íconos `bgc/club-*.png` + `apple-touch-icon`). Un aviso inferior "Lleva el Club en tu inicio" sale **solo cuando la persona ya es socia** (tarjeta abierta), nunca en la pantalla de registro. Android: botón "Agregar a inicio" (`beforeinstallprompt`); iPhone: explica Compartir → Agregar a inicio. "Ahora no" lo oculta 3 días; si ya está instalada (modo standalone) no sale. Código: script al final de `club.html` (`window.bcInst`). El ícono debe resaltar "Ficoa Beer Garden Club" y llevar siempre el logo original (`_proyecto/originales/logo.png`, recortado sin el aro de Instagram) como sello: ese logo mide solo 170 px, así que el sello no debe pasar de ~150 px en el ícono de 512 o se ve borroso. Si se cambia el ícono, regenerar los 4 tamaños (el `mask` lleva el arte al 72 % y el sello más hacia adentro para que no lo recorte el círculo de Android).
+- **Agregar a pantalla de inicio:** `club.html` es instalable (`club.webmanifest` + íconos `bgc/club-*.png` + `apple-touch-icon`). Un aviso inferior "Lleva el Club en tu inicio" sale **solo cuando la persona ya es socia** (tarjeta abierta), nunca en la pantalla de registro. Android: botón "Agregar a inicio" (`beforeinstallprompt`); iPhone: explica Compartir → Agregar a inicio. "Ahora no" lo oculta 3 días; si ya está instalada (modo standalone) no sale. Código: script al final de `club.html` (`window.bcInst`). El ícono tiene como protagonista el logo original de Beer Garden (referencia: `_proyecto/originales/logo.png`, solo 170 px) redibujado con IA en alta calidad, con la cinta "CLUB". La imagen fuente de 1024 px está en `_proyecto/originales/icono-club-1024.png`: de ahí salen los 4 tamaños (el `mask` lleva el arte al ~76 % con el borde extendido para que no lo recorte el círculo de Android). Si algún día hay un logo en alta resolución o vectorial, rehacer el ícono con ese.
 
 ## 8. Eventos y entradas
 - Cliente en agenda.html elige evento y tipo de entrada → reserva (pendiente) → transfiere → sube foto del comprobante → staff confirma en Pagos → se emiten QR de entradas.
