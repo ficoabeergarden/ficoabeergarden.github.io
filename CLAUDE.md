@@ -12,7 +12,7 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 
 ## 2. Reglas que no se rompen
 1. **Los archivos de la raíz SON producción.** Lo que hay en el repo es lo que ve la gente.
-2. **Cada cambio en un archivo público → subir la versión de caché en `sw.js`** (hoy `"bg-v5"`; el siguiente cambio la pasa a `"bg-v6"` → …). Si no, los celulares siguen mostrando lo viejo.
+2. **Cada cambio en un archivo público → subir la versión de caché en `sw.js`** (hoy `"bg-v6"`; el siguiente cambio la pasa a `"bg-v7"` → …). Si no, los celulares siguen mostrando lo viejo.
 3. **Nunca volver a correr los `.sql` de `_proyecto/supabase/`.** Ya están aplicados en la base en vivo; son respaldo/documentación. Algunos reemplazan funciones de otros (ver §6). Para cambiar la base: crear `_proyecto/supabase/12-nombre.sql` (luego 13, 14…), que sea idempotente (`create or replace`, `if not exists`), que no borre datos, y explicar paso a paso: Supabase → SQL Editor → pegar → Run.
 4. **Nunca** escribir la clave `service_role` ni contraseñas en el código.
 5. **No romper datos de clientes:** puntos, entradas, pedidos y socios están en vivo. Nada de `drop table`, `delete` ni `truncate` sin que el usuario lo pida explícitamente.
@@ -38,7 +38,7 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 │   ├─ tex-cesped.jpg, tex-madera.jpg   texturas de botones (agenda y club); única excepción .jpg
 │   ├─ xm-*.webp       8 fotos navideñas (las usa el Inicio en diciembre). `xm-gorro.webp` = gorrito de Papá Noel con fondo transparente (lo usa navidad.js en todas las páginas)
 │   ├─ staff-180/192/512/512-mask.png   íconos de la app de staff
-│   └─ club-180/192/512/512-mask.png    íconos de la app del Club: el **logo original** de madera redibujado en alta calidad con IA (protagonista) + placa verde bosque con borde dorado y "CLUB" en letras doradas, laureles dorados y lúpulo, sobre fondo oscuro con brillo ámbar. **Diseño aprobado por la dueña.** Descartados: cinta roja (vulgar) y estilo sticker "juvenil" (se ve hecho por IA y sin altura). No volver a ninguno
+│   └─ club-180/192/512/512-mask.png    íconos de la app del Club: el **logo original** de madera redibujado en alta calidad con IA (protagonista), **sin texto extra** (nada de "CLUB"), rodeado por una corona completa de laureles dorados con lúpulo verde abajo y en los lados, sobre fondo oscuro con brillo ámbar. **Diseño aprobado por la dueña.** Descartados: cinta roja (vulgar), estilo sticker "juvenil" (se ve hecho por IA) y la placa "CLUB" (le quitaba limpieza). No volver a ninguno
 ├─ CLAUDE.md           este archivo
 └─ _proyecto/          referencia interna (el sitio no la usa)
     ├─ supabase/01…11-*.sql    historial de la base, en orden
@@ -138,7 +138,7 @@ localStorage usado (no renombrar, los clientes ya lo tienen guardado):
 - Anti-abuso: 1 compra por cliente cada 10 min; monto entre 0 y 1000; 5 PIN fallidos = bloqueo 15 min.
 - Aviso "+X pts" en vivo: club.html consulta `mi_tarjeta` cada pocos segundos (no usa Realtime).
 - Premios: los crea/edita/oculta la dueña desde el panel (Premios).
-- **Agregar a pantalla de inicio:** `club.html` es instalable (`club.webmanifest` + íconos `bgc/club-*.png` + `apple-touch-icon`). Un aviso inferior "Lleva el Club en tu inicio" sale **solo cuando la persona ya es socia** (tarjeta abierta), nunca en la pantalla de registro. Android: botón "Agregar a inicio" (`beforeinstallprompt`); iPhone: explica Compartir → Agregar a inicio. "Ahora no" lo oculta 3 días; si ya está instalada (modo standalone) no sale. Código: script al final de `club.html` (`window.bcInst`). El ícono tiene como protagonista el logo original de Beer Garden (referencia: `_proyecto/originales/logo.png`, solo 170 px) redibujado con IA en alta calidad, con la placa "CLUB". La imagen fuente de 1024 px está en `_proyecto/originales/icono-club-1024.png`: de ahí salen los 4 tamaños (el `mask` lleva el arte al ~76 % con el borde extendido para que no lo recorte el círculo de Android). Si algún día hay un logo en alta resolución o vectorial, rehacer el ícono con ese.
+- **Agregar a pantalla de inicio:** `club.html` es instalable (`club.webmanifest` + íconos `bgc/club-*.png` + `apple-touch-icon`). Un aviso inferior "Lleva el Club en tu inicio" sale **solo cuando la persona ya es socia** (tarjeta abierta), nunca en la pantalla de registro. Android: botón "Agregar a inicio" (`beforeinstallprompt`); iPhone: explica Compartir → Agregar a inicio. "Ahora no" lo oculta 3 días; si ya está instalada (modo standalone) no sale. Código: script al final de `club.html` (`window.bcInst`). El ícono tiene como protagonista el logo original de Beer Garden (referencia: `_proyecto/originales/logo.png`, solo 170 px) redibujado con IA en alta calidad, en corona de laureles y lúpulo. La imagen fuente de 1024 px está en `_proyecto/originales/icono-club-1024.png`: de ahí salen los 4 tamaños (el `mask` lleva el arte al ~76 % con el borde extendido para que no lo recorte el círculo de Android). Si algún día hay un logo en alta resolución o vectorial, rehacer el ícono con ese.
 
 ## 8. Eventos y entradas
 - Cliente en agenda.html elige evento y tipo de entrada → reserva (pendiente) → transfiere → sube foto del comprobante → staff confirma en Pagos → se emiten QR de entradas.
