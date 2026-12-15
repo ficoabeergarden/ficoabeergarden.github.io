@@ -12,7 +12,7 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 
 ## 2. Reglas que no se rompen
 1. **Los archivos de la raíz SON producción.** Lo que hay en el repo es lo que ve la gente.
-2. **Cada cambio en un archivo público → subir la versión de caché en `sw.js`** (hoy `"bg-v6"`; el siguiente cambio la pasa a `"bg-v7"` → …). Si no, los celulares siguen mostrando lo viejo.
+2. **Cada cambio en un archivo público → subir la versión de caché en `sw.js`** (hoy `"bg-v7"`; el siguiente cambio la pasa a `"bg-v8"` → …). Si no, los celulares siguen mostrando lo viejo.
 3. **Nunca volver a correr los `.sql` de `_proyecto/supabase/`.** Ya están aplicados en la base en vivo; son respaldo/documentación. Algunos reemplazan funciones de otros (ver §6). Para cambiar la base: crear `_proyecto/supabase/12-nombre.sql` (luego 13, 14…), que sea idempotente (`create or replace`, `if not exists`), que no borre datos, y explicar paso a paso: Supabase → SQL Editor → pegar → Run.
 4. **Nunca** escribir la clave `service_role` ni contraseñas en el código.
 5. **No romper datos de clientes:** puntos, entradas, pedidos y socios están en vivo. Nada de `drop table`, `delete` ni `truncate` sin que el usuario lo pida explícitamente.
@@ -36,6 +36,7 @@ Léelo entero antes de tocar cualquier archivo. Esta es la fuente de verdad del 
 ├─ bgc/                Imágenes
 │   ├─ alitas, ambiente, lounge, sabores, ev-beder, ev-monster, ev-rock, ev-verano .webp
 │   ├─ tex-cesped.jpg, tex-madera.jpg   texturas de botones (agenda y club); única excepción .jpg
+│   ├─ plato-*.webp    6 fotos reales (terraza, brindis, pizza, alitas, jarros, coctel) de la sección "Tu noche en Ficoa" del Inicio
 │   ├─ xm-*.webp       8 fotos navideñas (las usa el Inicio en diciembre). `xm-gorro.webp` = gorrito de Papá Noel con fondo transparente (lo usa navidad.js en todas las páginas)
 │   ├─ staff-180/192/512/512-mask.png   íconos de la app de staff
 │   └─ club-180/192/512/512-mask.png    íconos de la app del Club: el **logo original** de madera redibujado en alta calidad con IA (protagonista), **sin texto extra** (nada de "CLUB"), rodeado por una corona completa de laureles dorados con lúpulo verde abajo y en los lados, sobre fondo oscuro con brillo ámbar. **Diseño aprobado por la dueña.** Descartados: cinta roja (vulgar), estilo sticker "juvenil" (se ve hecho por IA) y la placa "CLUB" (le quitaba limpieza). No volver a ninguno
@@ -82,7 +83,7 @@ Arreglo JS dentro del template: `{ id: "pizzas", titulo: "Pizzas", nota: "", ite
 Arma un carrito con +/– por plato y abre WhatsApp `593984551000` con el pedido redactado, total, dirección y forma de pago. **No cobra en línea.** Envío y tiempo se confirman por chat. Constante `TEL` en la lógica. Barra de categorías fija.
 
 ### index.html (Inicio)
-Hero, accesos rápidos (Carta, Reservar, Eventos, Cómo llegar, Domicilio, Beer Club), destacados, agenda (rpc `eventos_publicos`), horario editable (rpc `local_publico`, caché en `localStorage.bg_local`), juego "Atrapa la espuma" (30 s, récord en `localStorage.bg_espuma`), ubicación (Google Maps), Instagram.
+Hero, accesos rápidos (Carta, Reservar, Eventos, Cómo llegar, Domicilio, Beer Club), destacados, sección "Tu noche en Ficoa" (`#noche`: 6 fotos que cuentan la noche paso a paso, con precios de la carta; si cambia un precio en carta.html, cámbialo también aquí), agenda (rpc `eventos_publicos`), horario editable (rpc `local_publico`, caché en `localStorage.bg_local`), juego "Atrapa la espuma" (30 s, récord en `localStorage.bg_espuma`), ubicación (Google Maps), Instagram.
 
 ## 5. Temas de temporada (automáticos)
 - **Halloween:** 25 sep – 1 nov. Script al inicio de cada página pone la clase `hw` en `<html>`. Forzar `?hw=1`, apagar `?hw=0`. Estilos `hw-*` y fotos `hw-img` dentro de cada página.
